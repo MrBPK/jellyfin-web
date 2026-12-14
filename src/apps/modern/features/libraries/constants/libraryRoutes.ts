@@ -12,8 +12,7 @@ export const LibraryRoutes: LibraryRoute[] = [
             {
                 index: 0,
                 label: 'Programs',
-                view: LibraryTab.Programs,
-                isDefault: true
+                view: LibraryTab.Programs
             },
             {
                 index: 1,
@@ -21,9 +20,11 @@ export const LibraryRoutes: LibraryRoute[] = [
                 view: LibraryTab.Guide
             },
             {
+                // XpertPlay: free channel playlists carry no guide data, so Programs is empty
                 index: 2,
                 label: 'Channels',
-                view: LibraryTab.Channels
+                view: LibraryTab.Channels,
+                isDefault: true
             },
             {
                 index: 3,
