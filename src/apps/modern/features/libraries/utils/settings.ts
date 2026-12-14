@@ -11,8 +11,20 @@ export const getDefaultSortBy = (viewType: LibraryTab): ItemSortBy[] => {
         return [ItemSortBy.SeriesSortName];
     }
 
+    // XpertPlay: newest first, movies by date added and shows by their latest episode
+    if (viewType === LibraryTab.Movies) {
+        return [ItemSortBy.DateCreated, ItemSortBy.SortName];
+    }
+
+    if (viewType === LibraryTab.Series) {
+        return [ItemSortBy.DateLastContentAdded, ItemSortBy.SortName];
+    }
+
     return [ItemSortBy.SortName];
 };
+
+const getDefaultSortOrder = (viewType: LibraryTab): SortOrder =>
+    viewType === LibraryTab.Movies || viewType === LibraryTab.Series ? SortOrder.Descending : SortOrder.Ascending;
 
 export const getDefaultLibraryViewSettings = (viewType: LibraryTab): LibraryViewSettings => {
     return {
@@ -22,7 +34,7 @@ export const getDefaultLibraryViewSettings = (viewType: LibraryTab): LibraryView
         ImageType: viewType === LibraryTab.Studios ? ImageType.Thumb : ImageType.Primary,
         CardLayout: false,
         SortBy: getDefaultSortBy(viewType),
-        SortOrder: SortOrder.Ascending,
+        SortOrder: getDefaultSortOrder(viewType),
         StartIndex: 0
     };
 };

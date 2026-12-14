@@ -19,8 +19,9 @@ export default function (view, params, tabContent) {
         if (!pageData) {
             pageData = data[key] = {
                 query: {
-                    SortBy: 'SortName',
-                    SortOrder: 'Ascending',
+                    // XpertPlay: shows with the newest episodes first
+                    SortBy: 'DateLastContentAdded,SortName',
+                    SortOrder: 'Descending',
                     IncludeItemTypes: 'Series',
                     Recursive: true,
                     Fields: 'PrimaryImageAspectRatio',

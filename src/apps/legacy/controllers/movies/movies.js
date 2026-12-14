@@ -283,8 +283,9 @@ export default function (view, params, tabContent, options) {
     const savedQueryKey = params.topParentId + '-' + options.mode;
     const savedViewKey = savedQueryKey + '-view';
     let query = {
-        SortBy: 'SortName,ProductionYear',
-        SortOrder: 'Ascending',
+        // XpertPlay: newest additions first
+        SortBy: 'DateCreated,SortName,ProductionYear',
+        SortOrder: 'Descending',
         IncludeItemTypes: 'Movie',
         Recursive: true,
         Fields: 'PrimaryImageAspectRatio,MediaSourceCount',
