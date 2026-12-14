@@ -1,11 +1,11 @@
 {
-    "name": "Jellyfin",
-    "description": "The Free Software Media System",
+    "name": "XpertPlay",
+    "description": "Your movies, shows and live TV",
     "lang": "en-US",
-    "short_name": "Jellyfin",
+    "short_name": "XpertPlay",
     "start_url": "index.html#/home",
-    "theme_color": "#101010",
-    "background_color": "#101010",
+    "theme_color": "#0E1116",
+    "background_color": "#0E1116",
     "display": "standalone",
     "icons": [
         {
