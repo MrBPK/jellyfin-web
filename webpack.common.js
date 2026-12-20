@@ -62,6 +62,8 @@ const config = {
                     process.env.JELLYFIN_VERSION || 'Release'),
             __PACKAGE_JSON_NAME__: JSON.stringify(packageJson.name),
             __PACKAGE_JSON_VERSION__: JSON.stringify(packageJson.version),
+            // XpertPlay release such as 12.4.0-4, set by the Mac app's build.sh; empty in other builds
+            __XPERTPLAY_VERSION__: JSON.stringify(process.env.XPERTPLAY_VERSION || ''),
             __USE_SYSTEM_FONTS__: !!JSON.parse(process.env.USE_SYSTEM_FONTS || '0'),
             __WEBPACK_SERVE__: !!JSON.parse(process.env.WEBPACK_SERVE || '0')
         }),

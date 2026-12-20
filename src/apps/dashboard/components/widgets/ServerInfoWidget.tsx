@@ -11,6 +11,7 @@ import React from 'react';
 
 import { useSystemInfo } from 'hooks/useSystemInfo';
 import globalize from 'lib/globalize';
+import { getServerDisplayVersion } from 'utils/xpertplayVersion';
 
 import Widget from './Widget';
 
@@ -29,8 +30,8 @@ const ServerInfoWidget = ({
 }: ServerInfoWidgetProps) => {
     const { data: systemInfo, isPending } = useSystemInfo();
 
-    const displayServerVersion = getDisplayVersion(systemInfo?.Version);
-    const displayWebVersion = getDisplayVersion(__PACKAGE_JSON_VERSION__);
+    const displayServerVersion = getServerDisplayVersion(systemInfo?.Version);
+    const displayWebVersion = __XPERTPLAY_VERSION__ || getDisplayVersion(__PACKAGE_JSON_VERSION__);
 
     return (
         <Widget

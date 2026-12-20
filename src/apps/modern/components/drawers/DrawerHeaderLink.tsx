@@ -1,4 +1,3 @@
-import { getDisplayVersion } from '@jellyfin/sdk/lib/utils/versioning';
 import Box from '@mui/material/Box';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
@@ -6,6 +5,7 @@ import React from 'react';
 
 import { useSystemInfo } from 'hooks/useSystemInfo';
 import ListItemLink from 'components/ListItemLink';
+import { getServerDisplayVersion } from 'utils/xpertplayVersion';
 
 import appIcon from 'brand/icon-transparent.png';
 
@@ -23,7 +23,7 @@ const DrawerHeaderLink = () => {
             </ListItemIcon>
             <ListItemText
                 primary={systemInfo?.ServerName || 'XpertPlay'}
-                secondary={getDisplayVersion(systemInfo?.Version)}
+                secondary={getServerDisplayVersion(systemInfo?.Version)}
                 slotProps={{
                     primary: { variant: 'h6' }
                 }}
